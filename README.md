@@ -10,14 +10,31 @@ Build a working version locally. On the call, walk us through how you’d suppor
 
 ## Run the starter
 
-Create a private copy with **Use this template**. You’ll need macOS or Linux, [Zig 0.17.1](https://ziglang.org/download/) and [Bun](https://bun.sh).
+Create a private repo with **Use this template**. Run the starter on macOS, Linux or **Windows with WSL 2**.
+
+<details>
+<summary>Windows setup</summary>
+
+If you don’t have [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install), open PowerShell as administrator and run:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Restart if prompted, then open Ubuntu and finish creating your Linux user. You can check the version in PowerShell with `wsl -l -v`. Use a distribution showing version `2`.
+
+Inside Ubuntu, clone your private repo under your Linux home directory (for example, `~/projects`). Install the **Linux** versions of Zig and Bun there. Run both terminals in WSL, in the same repo directory. The client doesn’t build in native PowerShell.
+
+</details>
+
+Install [Zig 0.17.1](https://ziglang.org/download/) and [Bun](https://bun.sh). From the repo root, run:
 
 ```sh
 zig build
 bun dev/fake-provider.mjs
 ```
 
-In another terminal, try two independent sessions.
+In a second terminal at the repo root, try two independent sessions.
 
 ```sh
 ./agent laptop ask "hello" &

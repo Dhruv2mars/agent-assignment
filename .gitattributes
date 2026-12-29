@@ -1,0 +1,2 @@
+# Preserve Unix line endings for the WSL launcher, source and test fixtures.
+* text=auto eol=lf
