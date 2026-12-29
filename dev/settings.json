@@ -1,0 +1,24 @@
+{
+  "provider": "subscription",
+  "auto_upgrade": false,
+  "providers": {
+    "subscription": {
+      "protocol": "openai-chat-completions",
+      "base_url": "http://127.0.0.1:4141/v1",
+      "auth": {
+        "type": "bearer",
+        "env": "DEMO_KEY"
+      },
+      "model_metadata": {
+        "fake-model": {
+          "context_window": 200000,
+          "max_output_tokens": 8192,
+          "supports_tool_use": true
+        }
+      }
+    }
+  },
+  "models": {
+    "subscription": "fake-model"
+  }
+}

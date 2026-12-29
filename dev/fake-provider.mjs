@@ -1,17 +1,3 @@
-// A fake model provider, so you can test fx without an account or real tokens.
-// It answers every prompt with a short streamed reply and reports token usage.
-//
-//   node dev/fake-provider.mjs        (or: bun dev/fake-provider.mjs)
-//
-// Then, in another terminal, run fx with the profile in dev/fx-home:
-//
-//   FX_HOME="$PWD/dev/fx-home" ./zig-out/bin/fx
-//
-// Options, as environment variables:
-//   INPUT_TOKENS   input tokens each reply reports   (default 900)
-//   OUTPUT_TOKENS  output tokens each reply reports  (default 100)
-//   DELAY_MS       how long each reply takes         (default 1000)
-
 import { createServer } from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -23,7 +9,7 @@ const number = (name, fallback) => {
 const inputTokens = number("INPUT_TOKENS", 900);
 const outputTokens = number("OUTPUT_TOKENS", 100);
 const delayMs = number("DELAY_MS", 1000);
-const port = 4141;
+const port = 4142;
 
 let calls = 0;
 
