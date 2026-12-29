@@ -1,30 +1,30 @@
-# Usage limits for fx
+# Usage limits for a coding agent
 
-We sell a subscription to [fx](https://github.com/vercel-labs/fx), a terminal coding agent. We pay for the model calls. Today a subscriber can run as many agents as they like and spend our entire model budget.
+We’re launching a subscription for a terminal coding agent. A developer might run one session on a laptop or dozens of agents in parallel across several machines. They all draw from the same subscription.
 
-Give each subscriber a **5-hour token allowance** and a **weekly token allowance**. Both apply across all their devices, even when several agents are working at once. When either allowance runs out, our gateway should stop sending new requests to the model. Subscribers should be able to see what’s left and when they can continue.
+Build a **5-hour limit** and a **weekly limit** for each subscriber, with **99.95% usage accounting accuracy**. Let subscribers see what they have left and when they can continue. Enforcement must keep working during service disruptions.
 
-Choose the allowances and how the windows work. Be ready to explain your choices.
+You decide how to measure usage, define accuracy and handle failures. Show us how you know your implementation meets your definition.
 
-## Try it
+Build a working version locally. On the call, walk us through how you’d support **100 million users**, distribute usage tracking across servers and prevent abuse.
 
-Use this template to create a private repo. On macOS or Linux with [Bun](https://bun.sh) installed, run:
+## Run the starter
+
+Create a private copy with **Use this template**. You’ll need macOS or Linux, [Zig 0.17.1](https://ziglang.org/download/) and [Bun](https://bun.sh).
 
 ```sh
-bun gateway.ts
+zig build
+bun dev/fake-provider.mjs
 ```
 
-In another terminal, try Bob’s phone, then Alice’s two devices at the same time:
+In another terminal, try two independent sessions.
 
 ```sh
-./fx phone ask "hello"
-./fx laptop ask "hello" &
-./fx desktop ask "hello" &
+./agent laptop ask "hello" &
+./agent desktop ask "hello" &
 wait
 ```
 
-The launcher downloads [fx v0.0.21](https://github.com/vercel-labs/fx/tree/v0.0.21) on first use. Each device has its own settings and credential. The gateway identifies the subscriber and forwards requests to a simulated provider that reports token usage at the end of each stream. No API key needed.
+The client in `src/` talks directly to a simulated model. It streams replies and reports token counts at the end. No API key needed. The device names select separate local profiles. You decide how subscriptions work and can add any services you need.
 
-## Demo
-
-Use your own AI tools and any stack you like. Message us when you’re ready. On the call, share your screen, show how you know the limits work, and walk us through your decisions. We’ll then ask you to make a small change with your agent.
+Use your own AI tools. When you’re ready, message us to arrange a screen share. You’ll demo your work and make a small change with your agent.

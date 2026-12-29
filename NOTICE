@@ -1,0 +1,4 @@
+This exercise adapts the fx coding agent by Vercel Labs under Apache 2.0.
+The client has been modified for the exercise, including changes to the
+command name, profile configuration, usage commands and build targets.
+See LICENSE and THIRD_PARTY_NOTICES.md for license and attribution details.

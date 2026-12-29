@@ -1,13 +1,12 @@
 {
-  "provider": "subscription",
+  "provider": "demo",
   "auto_upgrade": false,
   "providers": {
-    "subscription": {
+    "demo": {
       "protocol": "openai-chat-completions",
-      "base_url": "http://127.0.0.1:4141/v1",
+      "base_url": "http://127.0.0.1:4142/v1",
       "auth": {
-        "type": "bearer",
-        "env": "DEMO_KEY"
+        "type": "none"
       },
       "model_metadata": {
         "fake-model": {
@@ -19,6 +18,6 @@
     }
   },
   "models": {
-    "subscription": "fake-model"
+    "demo": "fake-model"
   }
 }
