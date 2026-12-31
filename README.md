@@ -10,7 +10,9 @@ Build a working version locally. On the call, walk us through how you’d suppor
 
 ## Run the starter
 
-Create a private repo with **Use this template**. Run the starter on macOS, Linux or **Windows with WSL 2**.
+[Fork this repository](https://github.com/Dhruv2mars/agent-assignment/fork) on GitHub and keep your fork **public**. Clone your fork and build your solution locally using your own AI tools.
+
+The starter runs on macOS, Linux and **Windows with WSL 2**.
 
 <details>
 <summary>Windows setup</summary>
@@ -23,7 +25,7 @@ wsl --install -d Ubuntu
 
 Restart if prompted, then open Ubuntu and finish creating your Linux user. You can check the version in PowerShell with `wsl -l -v`. Use a distribution showing version `2`.
 
-Inside Ubuntu, clone your private repo under your Linux home directory (for example, `~/projects`). Install the **Linux** versions of Zig and Bun there. Run both terminals in WSL, in the same repo directory. The client doesn’t build in native PowerShell.
+Inside Ubuntu, clone your fork under your Linux home directory (for example, `~/projects`). Install the **Linux** versions of Zig and Bun there. Run both terminals in WSL, in the same repo directory. The client doesn’t build in native PowerShell.
 
 </details>
 
@@ -44,4 +46,8 @@ wait
 
 The client in `src/` talks directly to a simulated model. It streams replies and reports token counts at the end. No API key needed. The device names select separate local profiles. You decide how subscriptions work and can add any services you need.
 
-Use your own AI tools. When you’re ready, message us to arrange a screen share. You’ll demo your work and make a small change with your agent.
+## Submit your work
+
+Push your changes to your public fork. Book a call using the link in your assignment brief, then reply on LinkedIn with your fork URL and the time you booked.
+
+On the call, share your screen, demo your solution and make a small change with your agent.
